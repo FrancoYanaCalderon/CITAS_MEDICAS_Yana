@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-4">Modificar Cita</h2>
+        <form action="/update" method="post">
+            <input type="hidden" name="id" value="{{ paciente.id }}">
+            <div class="mb-3">
+                <label class="form-label">Nombre de la Mascota</label>
+                <input type="text" class="form-control" name="mascota" 
+                    value="{{ paciente.mascota }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Propietario</label>
+                <input type="text" class="form-control" name="propietario" 
+                    value="{{ paciente.propietario }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Especie</label>
+                <select class="form-select" name="especie" required>
+                    <option value="Perro" {% if paciente.especie == 'Perro' %}selected{% endif %}>Perro</option>
+                    <option value="Gato" {% if paciente.especie == 'Gato' %}selected{% endif %}>Gato</option>
+                    <option value="Ave" {% if paciente.especie == 'Ave' %}selected{% endif %}>Ave</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Fecha de la Cita</label>
+                <input type="date" class="form-control" name="fecha" 
+                    value="{{ paciente.fecha }}" required>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning">Actualizar</button>
+                <a href="/" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

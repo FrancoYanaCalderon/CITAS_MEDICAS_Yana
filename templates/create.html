@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="mb-4">Nueva Cita Médica</h2>
+        <form action="/save" method="post">
+            <div class="mb-3">
+                <label class="form-label">Nombre de la Mascota</label>
+                <input type="text" class="form-control" name="mascota" 
+                    placeholder="Ej: Firulais" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Propietario</label>
+                <input type="text" class="form-control" name="propietario" 
+                    placeholder="Nombre del dueño" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Especie</label>
+                <select class="form-select" name="especie" required>
+                    <option value="">Seleccione...</option>
+                    <option value="Perro">Perro</option>
+                    <option value="Gato">Gato</option>
+                    <option value="Ave">Ave</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Fecha de la Cita</label>
+                <input type="date" class="form-control" name="fecha" required>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Agendar</button>
+                <a href="/" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
